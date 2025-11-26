@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <title>JS Overrides</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>在线 JS 覆盖配置</h1>
+      <p>为需要拦截的脚本输入 URL 过滤词（支持子串及 * 通配），并填写替换代码。</p>
+    </header>
+
+    <section id="overrides"></section>
+
+    <div class="toolbar">
+      <button id="addOverride">新增覆盖项</button>
+      <button id="saveOverrides" class="primary">保存并同步</button>
+    </div>
+
+    <output id="status" role="status"></output>
+  </main>
+
+  <template id="override-template">
+    <article class="override-card">
+      <div class="row header-row">
+        <label>
+          <input type="checkbox" class="override-enabled" checked>
+          启用
+        </label>
+        <button type="button" class="remove">删除</button>
+      </div>
+      <label class="field">
+        <span>覆盖类型</span>
+        <select class="override-type">
+          <option value="redirect">脚本重定向（整段覆盖）</option>
+          <option value="patch">补丁注入（运行时修改）</option>
+        </select>
+      </label>
+      <div class="type-section redirect-section">
+        <label class="field">
+          <span>脚本 URL 过滤词</span>
+          <input type="text" class="override-url" placeholder="例如：doc.icooder.cn/assets/js/app.c57ff7eb.js">
+        </label>
+        <label class="field">
+          <span>脚本来源</span>
+          <select class="override-source">
+            <option value="inline">直接编辑内容</option>
+            <option value="file">选择本地文件</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>发起域（可选，逗号分隔）</span>
+          <input type="text" class="override-initiators" placeholder="限制在哪些站点生效">
+        </label>
+        <div class="source-group source-inline">
+          <label class="field">
+            <span>替换 JS 代码</span>
+            <textarea class="override-code" rows="8" spellcheck="false"></textarea>
+          </label>
+        </div>
+        <div class="source-group source-file">
+          <input type="file" class="override-file-input" accept=".js,text/javascript,text/plain" hidden>
+          <div class="file-picker">
+            <button type="button" class="pick-file">选择文件</button>
+            <span class="file-name">未选择文件</span>
+          </div>
+          <p class="hint">文件内容会保存进扩展本地存储；文件改动后需重新选择一次。</p>
+        </div>
+      </div>
+      <div class="type-section patch-section">
+        <label class="field">
+          <span>页面 URL 过滤词</span>
+          <input type="text" class="patch-url" placeholder="例如：https://example.com/docs/* 或使用关键词">
+        </label>
+        <label class="field">
+          <span>补丁 JS 代码</span>
+          <textarea class="patch-code" rows="8" spellcheck="false" placeholder="例如：window.e = [];"></textarea>
+        </label>
+        <p class="hint">
+          补丁会在页面加载完成后注入到主世界，适合修改全局变量或重写函数。可使用 `if (window.e) { window.e = []; }` 这类脚本。
+        </p>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="options.js"></script>
+</body>
+
+</html>
+
