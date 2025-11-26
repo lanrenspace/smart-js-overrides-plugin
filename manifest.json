@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Smart JS Overrides",
+  "description": "为指定站点的脚本请求提供在线可编辑的覆盖，实现 DevTools Overrides 类似的效果。",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "scripting",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "JS Overrides",
+    "default_popup": "options.html"
+  }
+}
+
